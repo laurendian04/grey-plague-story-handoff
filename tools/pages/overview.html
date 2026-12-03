@@ -1,0 +1,116 @@
+<style>
+.cast .folio h3{margin:0 0 .2em;font-size:19px}
+.cast .folio p{margin:.4em 0 0;font-size:17px}
+img.flow{background:#efe2c4}
+</style>
+<p class="byline">The Grey Plague · for the next story writer · by Lauren</p>
+<h1>Story and world overview</h1>
+<p class="lede">Everything a new writer needs before changing a character's story: who the characters are, where each part of the story lives in the world, what is built, and what is still open.</p>
+
+<section aria-labelledby="s-purpose">
+<h2 id="s-purpose" style="margin-top:.8em">Purpose, audience and status</h2>
+<div class="grid">
+<div class="folio"><h3>Who this is for</h3>A teammate joining to write or change story content: dialogue, a character's role, or a story beat. You can play Minecraft; you don't need to code.</div>
+<div class="folio"><h3>What the story is</h3>A plague turns villagers into the walking dead. The Purifiers burn the infected; the Merciful cure them. The player picks a side, then finds out Osric Vane caused the plague and sold the cure.</div>
+<div class="folio"><h3>Status today</h3><span class="tag ok">Fact</span> Every stage from Brindle to the Vane Estate is built and playable on the server (as of Nov 29, 2026). The canon is Lauren's Nov 11 handoff: 41 numbered decisions, D1 to D41.</div>
+</div>
+<p class="who" style="margin-top:12px"><span class="tag ok">Fact</span> = built and seen in game. <span class="tag plan">Planned</span> = decided but not built, or still open.</p>
+</section>
+
+<section aria-labelledby="s-flow">
+<h2 id="s-flow">The story at a glance</h2>
+<img class="flow shot" src="story-flow.svg" alt="Story flow infographic: prologue in Brindle, the choice, Act I, Act II in the Mire, Act III at Vane Manor, and the ending. Purifier steps in orange, Merciful steps in blue.">
+</section>
+
+<section aria-labelledby="s-cast">
+<h2 id="s-cast">Characters</h2>
+<p>Filter by side or by where they appear in the story.</p>
+<div class="controls" role="group" aria-label="Filter by side">
+<button type="button" data-side="all" aria-pressed="true">Everyone</button>
+<button type="button" data-side="P" aria-pressed="false">Purifier side</button>
+<button type="button" data-side="M" aria-pressed="false">Merciful side</button>
+<button type="button" data-side="N" aria-pressed="false">Neutral</button>
+</div>
+<div class="controls" role="group" aria-label="Filter by stage">
+<button type="button" data-act="all" aria-pressed="true">All stages</button>
+<button type="button" data-act="pro" aria-pressed="false">Prologue</button>
+<button type="button" data-act="i" aria-pressed="false">Act I</button>
+<button type="button" data-act="ii" aria-pressed="false">Act II</button>
+<button type="button" data-act="iii" aria-pressed="false">Act III and ending</button>
+</div>
+<p id="cast-count" class="who" role="status" aria-live="polite"></p>
+<div class="grid cast" id="cast"></div>
+</section>
+
+<section aria-labelledby="s-where">
+<h2 id="s-where">Where the story lives</h2>
+<p>Open a stage to see where it happens on the map and what a writer touches to change it.</p>
+<div id="stages"></div>
+</section>
+
+<section aria-labelledby="s-limits">
+<h2 id="s-limits">Limitations and next steps</h2>
+<div class="grid">
+<div class="folio"><span class="tag plan">Open</span><h3>The Queen's throne room</h3>Queen Elsabet and Tobin stand at a temporary spot in Highcrest until the throne-room position is chosen.</div>
+<div class="folio"><span class="tag plan">Note</span><h3>Lines are a guide</h3>Lauren's script is the canon for story beats, but some in-game lines were reworded to fit gameplay. The readable script of what the game actually says is <code>docs/dialogue.md</code>.</div>
+<div class="folio"><span class="tag plan">Open</span><h3>One shared estate</h3>Every finisher gets a deed to the same Vane Manor. A room per hero is suggested, not built.</div>
+<div class="folio"><span class="tag plan">Next</span><h3>Outside playtest</h3>The story has been played by the two of us. The next step is a playtest with new players, then a public release crediting the Falcon's Rock map.</div>
+</div>
+</section>
+
+<section aria-labelledby="s-check">
+<h2 id="s-check">Before you change a story beat</h2>
+<p><span id="count">0 of 6</span> done. Saved in this browser only.</p>
+<div class="check" id="check">
+<label><input type="checkbox" data-k="canon"> Read the decision it touches in Lauren's Nov 11 handoff (D1 to D41).</label>
+<label><input type="checkbox" data-k="both"> Check it still works for both Purifier and Merciful players.</label>
+<label><input type="checkbox" data-k="multi"> Check it works when a second player joins later (characters stay while anyone still needs them).</label>
+<label><input type="checkbox" data-k="gen"> Change the dialogue generator, never the generated files.</label>
+<label><input type="checkbox" data-k="play"> Play the scene in game and screenshot it.</label>
+<label><input type="checkbox" data-k="log"> Add a dated line to the story changelog.</label>
+</div>
+<p class="check"><button type="button" id="reset">Clear checklist</button></p>
+</section>
+
+<script>
+(function(){
+var cast=[
+ ["Herald Tobin","N","pro","The Crown's herald. Welcomes new players at Brindle's bridge, then rides off once you've sworn. \"I announce sides, I don't pick them.\""],
+ ["Goodwife Marigold","N","pro","Brindle's suspicious elder. You hold her house through the night the plague hits."],
+ ["Bram Cotter","N","pro","Torn after dawn: Nell wasn't burned, but he may never see her again."],
+ ["Nell Cotter","M","pro","Taken in the Merciful wagon at dawn. Found in Osric's cellars and brought home."],
+ ["Odo Pask","P","pro","Brindle's baker. Chained by the Purifiers, he burns at dawn. His ashes later prove he could have been cured."],
+ ["Marshal Hedra Coll","P","i","Leads the Purifiers from their Crossroads hall. Owns Odo's death and leads her side into the truce."],
+ ["Sergeant Ashby","P","i","The Purifier field partner: sun-traps, the Millbrook outbreak, the night watch."],
+ ["High Healer Osric Vane","M","i","Leads the Merciful. Secretly had the plague brewed and controls the golden apples. Dies at his manor."],
+ ["Brother Tam","M","i","The Merciful field partner at the patients' barn. Walks in on the truth in Osric's vault."],
+ ["Sister Ione","N","i","Cleric trainer at the Cathedral of the Dawn. Joins the vault break-in."],
+ ["Eight class trainers","N","i","Faction-neutral, one task each in Highcrest. In Act II each reads the ledger through their class."],
+ ["Old Mott","N","ii","At the swamp's edge. Points the way to the witch."],
+ ["Mother Sallow","N","ii","Swamp witch paid in gold to brew the plague. Her ledger names Osric."],
+ ["Queen Elsabet","N","iii","Speaks differently to Purifier and Merciful finishers, then grants the Vane Estate."],
+ ["Steward Pim","N","iii","Runs the Vane Estate and comments on your adventures."],
+ ["Lumina","N","iii","The lantern spirit in your journal. Once one of Osric's acolytes; remembers more as the story goes on."]
+];
+var stages=[
+ ["Prologue: Brindle","Tutornau, the start town","Tobin, Marigold, Bram, Nell and Odo, the chore quests, the night it hits and the dawn burn.","Characters' lines: the dialogue generator's Brindle files. Quest text: the prologue chapter."],
+ ["The choice","The meadow across Brindle's bridge","Both faction camps, their trials, and swearing to a side. The camps stand only while a player still needs to choose.","The camp spawn function and the faction leaders' dialogue."],
+ ["Act I","Highcrest (Königstein) and the Crossroads (Enpesee)","Class trainers' tasks, then faction work with Ashby or Tam.","Trainer and faction dialogue in the generator; Act I quest chapter."],
+ ["Act II","The Mire, far-west swamp","Old Mott, Mother Sallow and the Witch's Ledger.","Reveal generator and its dialogue file."],
+ ["Act III and ending","Crossroads, Vane Manor (Mattisburg), Burg Falkenstein","The vault or the ashes, the truce, the manor fight, the Queen's audience and the estate.","Reveal generator, ending dialogue, and the epilogue quests."]
+];
+var side="all",act="all",grid=document.getElementById("cast"),count=document.getElementById("cast-count");
+var names={P:"Purifier side",M:"Merciful side",N:"Neutral"},acts={pro:"Prologue",i:"Act I",ii:"Act II",iii:"Act III and ending"};
+function draw(){grid.innerHTML="";var n=0;cast.forEach(function(c){if((side==="all"||c[1]===side)&&(act==="all"||c[2]===act)){n++;var d=document.createElement("div");d.className="folio"+(c[1]==="N"?"":" "+c[1]);d.innerHTML="<h3></h3><div class='who'></div><p style='margin:.4rem 0 0'></p>";d.querySelector("h3").textContent=c[0];d.querySelector(".who").textContent=names[c[1]]+" · "+acts[c[2]];d.querySelector("p").textContent=c[3];grid.appendChild(d);}});count.textContent=n+" of "+cast.length+" characters shown";}
+function wire(attr,set){document.querySelectorAll("[data-"+attr+"]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[data-"+attr+"]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});set(b.getAttribute("data-"+attr));draw();});});}
+wire("side",function(v){side=v});wire("act",function(v){act=v});draw();
+var st=document.getElementById("stages");stages.forEach(function(s){var d=document.createElement("details");d.innerHTML="<summary></summary><p><b>Where:</b> <span class='a'></span></p><p><b>What happens:</b> <span class='b'></span></p><p><b>What a writer edits:</b> <span class='c'></span></p><p><span class='tag ok'>Fact</span> Built and playable.</p>";d.querySelector("summary").textContent=s[0];d.querySelector(".a").textContent=s[1];d.querySelector(".b").textContent=s[2];d.querySelector(".c").textContent=s[3];st.appendChild(d);});
+var key="grey-plague-writer-check",boxes=[].slice.call(document.querySelectorAll("#check input")),cnt=document.getElementById("count");
+function load(){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}}
+function save(o){try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}}
+var saved=load();boxes.forEach(function(b){b.checked=!!saved[b.dataset.k];b.addEventListener("change",upd)});
+function upd(){var o={},n=0;boxes.forEach(function(b){o[b.dataset.k]=b.checked;if(b.checked)n++});save(o);cnt.textContent=n+" of "+boxes.length;}
+document.getElementById("reset").addEventListener("click",function(){boxes.forEach(function(b){b.checked=false});upd();});
+upd();
+})();
+</script>

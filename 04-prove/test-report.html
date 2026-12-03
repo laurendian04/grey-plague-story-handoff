@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Test report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a teammate's handoff, warm and practical
+   IDEA an illuminated story ledger, kept by a scribe who also builds in blocks
+   PICTURE the story-flow folio, drawn large on the home page
+   COLOUR vellum ground, iron-gall ink, gold leaf, vermilion rubrics; Purifier orange and Merciful ultramarine
+   TYPE Cinzel for titles, EB Garamond for reading, Pixelify Sans for labels, buttons and tags
+   LAYOUT ink header band, then one reading column with wide folios breaking out; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe2c4,#17110b);--page:light-dark(#f8eed6,#21180f);--ink:light-dark(#2a1d12,#efdfbd);--muted:light-dark(#6b5638,#bba57f);
+--rule:light-dark(#b9a37a,#5a4630);--gold:light-dark(#b88a1e,#e3c25b);--leaf:#e3c25b;--red:light-dark(#a8321f,#e5806a);
+--pur:light-dark(#b4541f,#e8925a);--purbg:light-dark(#f3d3b4,#47291a);--mer:light-dark(#2b4a8b,#93b3ee);--merbg:light-dark(#d3ddef,#1b2a45);
+--ok:light-dark(#3f6b2a,#9fd486);--okbg:light-dark(#dcebc8,#22351a);--band:#22180f;--bandink:#efdfbd;--code:#1c140d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);border-bottom:6px solid var(--leaf);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:14px}
+.brand{font:700 20px/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--leaf);text-decoration:none;margin-right:auto}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace}
+.nav a{color:var(--bandink);text-decoration:none;padding:2px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--leaf)}
+.pixrule{height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px);margin:28px 0}
+main{padding-block:clamp(24px,4vw,48px)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.12;letter-spacing:.01em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);margin:.1em 0 .35em}
+h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .5em}
+h2::after{content:"";display:block;width:72px;height:6px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 12px)}
+h3{font-size:21px;margin:1.5em 0 .4em}
+p,li{max-width:70ch}
+.lede{font-size:21px;line-height:1.5;color:var(--muted)}
+.byline{font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+.drop::first-letter{float:left;font:700 3.3em/1 Cinzel,Georgia,serif;color:var(--leaf);background:var(--band);border:3px solid var(--leaf);box-shadow:4px 4px 0 var(--rule);padding:.08em .14em .02em;margin:.06em .14em 0 0}
+.folio{background:var(--page);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);padding:clamp(14px,2.4vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.part{display:flex;flex-direction:column;gap:6px}
+.part h3{margin:0;display:flex;gap:12px;align-items:baseline}
+.numeral{font:700 30px/1 Cinzel,Georgia,serif;color:var(--red)}
+.part ul{margin:.3em 0 .6em;padding-left:1.1em}
+.tag{display:inline-block;font:500 13px/1.5 "Pixelify Sans",ui-monospace,monospace;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}
+.plan{color:var(--gold);background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+.P{background:var(--purbg);border-left:6px solid var(--pur)}
+.M{background:var(--merbg);border-left:6px solid var(--mer)}
+.btn{display:inline-block;font:600 16px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--band);background:var(--leaf);border:3px solid var(--band);box-shadow:4px 4px 0 var(--rule);padding:12px 18px;text-decoration:none}
+.btn.alt{background:var(--page);color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--rule)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+figure{margin:0}
+figcaption{font-size:16px;color:var(--muted);margin-top:10px}
+img{max-width:100%;height:auto;display:block}
+.shot{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule)}
+.wide{width:min(1240px,calc(100vw - 2*max(5vw,16px)));margin-left:50%;transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--page);border:3px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{background:var(--band);color:var(--leaf);font:500 15px/1.35 "Pixelify Sans",ui-monospace,monospace}
+code{font:15px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;background:color-mix(in srgb,var(--rule) 30%,transparent);padding:1px 5px;overflow-wrap:anywhere}
+pre{background:var(--code);color:#efdfbd;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule);padding:16px 18px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1.2em 0;padding:12px 18px;border-left:6px solid var(--gold);background:color-mix(in srgb,var(--leaf) 14%,transparent)}
+hr{border:0;height:8px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 16px);margin:32px 0}
+details{background:var(--page);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--rule);padding:10px 16px;margin:12px 0}
+summary{font:600 18px/1.4 Cinzel,Georgia,serif;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.controls button,.check button{font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--ink);background:var(--page);border:3px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:44px}
+.controls button[aria-pressed=true]{background:var(--band);color:var(--leaf);border-color:var(--band)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);max-width:70ch}
+.check input{accent-color:var(--red);width:20px;height:20px;margin-top:4px;flex:none}
+.who{font:500 14px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+video{width:100%;display:block;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);background:#000}
+.foot{background:var(--band);color:#cdbb96;border-top:6px solid var(--leaf);font-size:15px;margin-top:40px}
+.foot .wrap{padding-block:24px}
+.foot a{color:var(--leaf)}
+@media(max-width:600px){body{font-size:17px}table{font-size:14px}th,td{padding:7px 6px}.lede{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">The Grey Plague</a><nav class="nav" aria-label="Handoff sections"><a href="../index.html">Home</a><a href="../01-visualize/overview.html">Story map</a><a href="../02-document/guide.html">Guide</a><a href="../03-showcase/showcase.html">Video</a><a href="../04-prove/test-report.html" aria-current=page>Tests</a><a href="../04-prove/changelog.html">Changelog</a><a href="../tool-log.html">Tools</a><a href="../reflection.html">Reflection</a></nav></div></header>
+<main class="wrap">
+<h1>Test report: the story writer's workflows</h1>
+<blockquote>
+<p><strong>Status: run on Dec 3, 2026.</strong> Claude ran every step itself in the Claude desktop app, using computer use to drive the real game client on Lauren's PC. It was connected to the live server. 2 of 3 checks in Workflow 2 passed on the first run. The one failure was a mistake in the test, not the game: details below. Everything else passed. The agent's own unedited notes are in <a href="evidence/agent-results-raw.html">agent-results-raw.md</a>. The screenshots below are its captures, shrunk to half size.</p>
+</blockquote>
+<h2>Environment</h2>
+<ul>
+<li>Client: CurseForge "RPG Template" instance, Minecraft Java 1.21.1, NeoForge 21.1.259 (37 mods)</li>
+<li>Server: the team's server laptop over the playit tunnel, story datapack from the game's <code>claude/project-thread-m1fo4t</code> branch (dialogue as of commit <code>3fdfc5f</code>, Nov 30)</li>
+<li>Test character: laurendian1, an operator. At the start: met Tobin and Bram, saw dawn, no faction</li>
+<li>Date and time: Dec 3, 2026, 2:32 to 3:02 PM Central</li>
+<li>Run by: Claude (desktop app, computer use). Lauren watched and approved each change to her account</li>
+</ul>
+<hr />
+<h2>Workflow 1: a character's line follows the player's place in the story</h2>
+<p><strong>Why it matters:</strong> this is the guide's core idea. A writer needs to know which page a player will see before changing it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Pass/Fail</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Give the test character "met Tobin, saw dawn, no faction"</td>
+<td>Tags set</td>
+<td>The character already had <code>rpg_met_tobin</code> and <code>rpg_dawn</code> and no faction tag (<code>/tag @s list</code>)</td>
+<td>Pass</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Talk to Herald Tobin by Brindle's bridge</td>
+<td>His <code>dawn</code> page: "We're still breathing, <name>..." with two buttons</td>
+<td>"We're still breathing, laurendian1. That's more than some can say..." with "Which side should I choose?" and "Safe travels, Tobin."</td>
+<td>Pass</td>
+<td><a href="evidence/L1-2-tobin-dawn.jpg">L1-2</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Click "Which side should I choose?"</td>
+<td>His <code>which</code> page</td>
+<td>"Me? I'm the Crown's herald. I announce sides, I don't pick them. Listen to both. Then listen to your gut."</td>
+<td>Pass</td>
+<td><a href="evidence/L1-3-tobin-which.jpg">L1-3</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Compare with <code>docs/dialogue.md</code></td>
+<td>Word for word</td>
+<td>Both pages match word for word</td>
+<td>Pass</td>
+<td>above</td>
+</tr>
+</tbody>
+</table></div>
+<p><img class="shot" loading="lazy" alt="Tobin's dawn page in game" src="evidence/L1-2-tobin-dawn.jpg" /></p>
+<h2>Workflow 2: the dawn scene and the faction camps appear for the right player</h2>
+<p><strong>Why it matters:</strong> the camps and Odo's burning only appear while an online player still needs them. A writer changing these scenes has to know how to bring them up.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Pass/Fail</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Same character, daytime: go to the meadow across Brindle's bridge</td>
+<td>Both camps with their leaders, sergeants and soldiers</td>
+<td>All 8 present: Hedra, Ashby, 2 Purifier soldiers; Osric, Tam, 2 acolytes</td>
+<td>Pass</td>
+<td><a href="evidence/L2-1-camps.jpg">L2-1</a>, <a href="evidence/L2-1-camps-labels.jpg">with names</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Look at the Purifier camp</td>
+<td>Odo stands chained by the Purifiers</td>
+<td><strong>Odo was not there.</strong> No Odo anywhere within 400 blocks</td>
+<td><strong>Fail</strong></td>
+<td><a href="evidence/L2-2-odo.jpg">L2-2</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Talk to Marshal Hedra and High Healer Osric</td>
+<td>Each opens their own side's page</td>
+<td>Hedra: "You held Marigold's door through the night, laurendian1. Good. Most run." Osric: "Ah. You're the one who stood at the old woman's door. Brave. You look tired, laurendian1." Each has a "swear" button for their own side. No choice was made</td>
+<td>Pass</td>
+<td><a href="evidence/L2-3-hedra.jpg">Hedra</a>, <a href="evidence/L2-3-osric.jpg">Osric</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why step 2 failed.</strong> The test itself was wrong. The agent's notes show the character already had the tag <code>rpg_saw_odo</code>. The game's scene (<code>rpg:brindle/odo_chained</code>) shows Odo chained and burning <strong>once per player</strong>, the first time they reach the camp after dawn. After that the tag keeps him gone, because in the story he burns. So the game behaved as written, and the test expected a scene this character had already seen. This was diagnosed from the game files after the run. It has not been re-run. The fix for a re-run is to start with <code>/tag @s remove rpg_saw_odo</code>. I added that to the guide's troubleshooting table, since the next writer will hit the same thing.</p>
+<hr />
+<h2>Comparison: the same character, two story states</h2>
+<p>There is no code change to show here, so, as the handout allows, this compares <strong>two configurations</strong> under the same conditions. The same test character talked to Bram Cotter in Brindle (he always stays there), from the same spot (82.5, 66, -587) in daytime. Only one story tag differs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>A: after dawn, no faction</th>
+<th>B: after dawn, sworn to the Purifiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>Tags <code>rpg_met_bram</code>, <code>rpg_dawn</code></td>
+<td>Same, plus <code>faction_purifier</code></td>
+</tr>
+<tr>
+<td>Expected</td>
+<td>Bram's <code>dawn</code> page: "You held. Good. That's good. They took my Nell..." with three replies</td>
+<td>Bram's <code>act1_p</code> page: "You went with the chains. I don't blame you..."</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>"laurendian1. You held. Good. That's good. They took my Nell. The healer in white knelt in the mud and promised me she'd come home whole..." Replies: "Where did they take her?", "She's in good hands.", "I'm sorry, Bram."</td>
+<td>"You went with the chains. I don't blame you, not after what I saw at Marigold's door. But if you ever see that wagon on the road, you keep your chains away from it." Reply: "Goodbye."</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td><img class="shot" loading="lazy" alt="Bram's dawn page" src="evidence/L3-A-bram-dawn.jpg" /></td>
+<td><img class="shot" loading="lazy" alt="Bram's Purifier page" src="evidence/L3-B-bram-purifier.jpg" /></td>
+</tr>
+<tr>
+<td>Result</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div>
+<p>Afterwards the agent ran <code>/tag @s remove faction_purifier</code>. <strong>What it shows:</strong> one tag changes what the same character says. That's the rule ladder in <code>docs/dialogue.md</code> at work.</p>
+<p><strong>Earlier fix, for context (not re-tested):</strong> on Oct 25, 2026, in Lauren's first playthrough as a new player, Tobin's dialogue didn't complete his quest. The game log showed <code>Incorrect argument for command</code> when the character ran it. The fix made characters give the player a tag that the quest checks for (commits <code>7bb42e2</code>, <code>1eac3bc</code>; journal entry Oct 25). The same Dec 3 session confirmed it still works: right after "I've come to answer the Queen's call.", the toast "Quest completed! Answer the Summons" appeared (Jack's test J1, same run).</p>
+<h2>Remaining failures and limits</h2>
+<ul>
+<li><strong>Odo's scene was not re-run</strong> with <code>rpg_saw_odo</code> removed, so the chained-Odo view itself has no Dec 3 evidence. Lauren's Dec 3 playtest recording with an outside player shows the factions arriving at dawn.</li>
+<li><strong>Computer-use clicks turned the camera.</strong> To talk to characters, the agent bound "use" to the H key, faced each character with <code>/tp</code>, and pressed H. Afterwards it set the key back to the right mouse button. Two early misses (the quest book opened, then a click hit the ground) aren't counted as results.</li>
+<li><strong>One character, one machine.</strong> All tests used Lauren's account on her PC. The Merciful side of the comparison (<code>act1_m</code>) wasn't checked.</li>
+<li><strong>Found along the way (not story bugs):</strong> the G key is bound to three things in this client (the journal, Curios and a JourneyMap toggle). The journal's history survives <code>rpg:dev/reset_me</code>. A player who hasn't sworn can't leave Brindle, so test order matters.</li>
+</ul>
+</main>
+<footer class="foot"><div class="wrap">A handoff for the next story writer, by Lauren (GitHub: laurendian04), Dec 2026. Map: Falcon's Rock by Studio-Winthor.
+Built with Claude (AI) from the project's files and Lauren's playtest recording; every screenshot and clip is real gameplay.</div></footer>
+</body>
+</html>

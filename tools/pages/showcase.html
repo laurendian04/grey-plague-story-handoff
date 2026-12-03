@@ -1,0 +1,18 @@
+<p class="byline">Part III · 63 seconds · captions throughout · no audio</p>
+<h1>Showcase: from a line in the game to a line in the script</h1>
+<p class="lede">A new story writer's problem, the story they'll be working in, the one workflow they'll use, and what it gets them. All gameplay is Lauren's own playtest recording.</p>
+<video controls preload="metadata" poster="poster.jpg" src="showcase.mp4">Your browser can't play this video. <a href="showcase.mp4">Download showcase.mp4</a>.</video>
+<h2>The four scenes</h2>
+<div class="scroll"><table>
+<tr><th>Time</th><th>Scene</th><th>What you see</th></tr>
+<tr><td>0:00</td><td>1 · The problem</td><td>The night the plague reaches Brindle, then dawn: every part of the story is told by characters, and each player hears a different line.</td></tr>
+<tr><td>0:12</td><td>2 · The story map</td><td>The story-flow infographic, animated from the prologue out to all six stages.</td></tr>
+<tr><td>0:22</td><td>3 · The workflow</td><td>Herald Tobin's line in game, the same words in the real script file, a real rebuild in the terminal, then Tobin's next page in game.</td></tr>
+<tr><td>0:48</td><td>4 · The result</td><td>The Purifier camp with Odo chained at dawn, and Lumina answering from the same story.</td></tr>
+</table></div>
+<h2>How it was made</h2>
+<ul>
+<li><strong>Footage:</strong> Lauren's screen recording of a playtest with an outside player, December 2026 (18 minutes). Seven moments were cut from it with FFmpeg, listed with their source times in <a href="source/edit.json">edit.json</a>.</li>
+<li><strong>Edit:</strong> Remotion 4.0.548, laid out in code by Claude (AI) from Lauren's choice of moments: scene labels, captions, the animated story map, and the script and terminal cards. The script lines and the terminal output are copied from the real repository and a real run of the dialogue build.</li>
+<li><strong>Rebuild it:</strong> run <code>python3 cut-clips.py "Extra Grey Plague Clips.mp4"</code> in <code>source/</code>, then <code>npm ci</code> and <code>npm run render</code> in <code>source/remotion/</code>.</li>
+</ul>

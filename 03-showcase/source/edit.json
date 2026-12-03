@@ -1,0 +1,31 @@
+{
+  "_note": "Lauren's showcase edit. Times in seconds. 'at' = video time; clips: 'src' = second in the raw recording. Each shot runs until the next 'at'.",
+  "fps": 30,
+  "length": 63.0,
+  "source": "Extra Grey Plague Clips.mp4 (Lauren's playtest recording, Dec 2026)",
+  "shots": [
+    {"at": 0.0, "kind": "clip", "name": "night-title", "src": 574.0, "scene": "Scene 1 · The problem"},
+    {"at": 4.0, "kind": "clip", "name": "night-fight", "src": 580.0, "scene": "Scene 1 · The problem", "zoom": 1.25},
+    {"at": 7.5, "kind": "clip", "name": "dawn", "src": 710.4, "scene": "Scene 1 · The problem"},
+    {"at": 12.0, "kind": "map", "scene": "Scene 2 · The story map"},
+    {"at": 22.0, "kind": "clip", "name": "tobin-dawn", "src": 733.2, "scene": "Scene 3 · The workflow", "framed": true},
+    {"at": 29.0, "kind": "code", "scene": "Scene 3 · The workflow"},
+    {"at": 36.0, "kind": "terminal", "scene": "Scene 3 · The workflow"},
+    {"at": 41.0, "kind": "clip", "name": "tobin-which", "src": 737.6, "scene": "Scene 3 · The workflow", "framed": true},
+    {"at": 48.0, "kind": "clip", "name": "camps-odo", "src": 772.0, "scene": "Scene 4 · The result", "zoom": 1.2},
+    {"at": 53.0, "kind": "clip", "name": "lumina", "src": 800.6, "scene": "Scene 4 · The result", "framed": true},
+    {"at": 57.5, "kind": "end"}
+  ],
+  "captions": [
+    [0.3, 4.0, "Every part of The Grey Plague's story is told by its characters."],
+    [4.0, 7.5, "The night the plague reaches Brindle..."],
+    [7.5, 11.8, "...and what each player hears the morning after."],
+    [12.4, 21.8, "Six stages, two factions, 41 story decisions. A new writer needs to change one line safely."],
+    [22.2, 28.9, "Step 1: Find the line in the game: Herald Tobin, the morning after."],
+    [29.1, 35.9, "Step 2: Find the same words in the script. Change only the text inside the quotes."],
+    [36.1, 40.9, "Step 3: Rebuild. The game files and the readable script update together."],
+    [41.1, 47.9, "Step 4: Check it in the game. The buttons still lead to the right page."],
+    [48.1, 52.9, "Purifier and Merciful players each hear their own side's lines."],
+    [53.1, 57.4, "Lumina answers from the same story, so the facts have to match."]
+  ]
+}

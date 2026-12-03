@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Story writer&#x27;s guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a teammate's handoff, warm and practical
+   IDEA an illuminated story ledger, kept by a scribe who also builds in blocks
+   PICTURE the story-flow folio, drawn large on the home page
+   COLOUR vellum ground, iron-gall ink, gold leaf, vermilion rubrics; Purifier orange and Merciful ultramarine
+   TYPE Cinzel for titles, EB Garamond for reading, Pixelify Sans for labels, buttons and tags
+   LAYOUT ink header band, then one reading column with wide folios breaking out; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe2c4,#17110b);--page:light-dark(#f8eed6,#21180f);--ink:light-dark(#2a1d12,#efdfbd);--muted:light-dark(#6b5638,#bba57f);
+--rule:light-dark(#b9a37a,#5a4630);--gold:light-dark(#b88a1e,#e3c25b);--leaf:#e3c25b;--red:light-dark(#a8321f,#e5806a);
+--pur:light-dark(#b4541f,#e8925a);--purbg:light-dark(#f3d3b4,#47291a);--mer:light-dark(#2b4a8b,#93b3ee);--merbg:light-dark(#d3ddef,#1b2a45);
+--ok:light-dark(#3f6b2a,#9fd486);--okbg:light-dark(#dcebc8,#22351a);--band:#22180f;--bandink:#efdfbd;--code:#1c140d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);border-bottom:6px solid var(--leaf);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:14px}
+.brand{font:700 20px/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--leaf);text-decoration:none;margin-right:auto}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace}
+.nav a{color:var(--bandink);text-decoration:none;padding:2px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--leaf)}
+.pixrule{height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px);margin:28px 0}
+main{padding-block:clamp(24px,4vw,48px)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.12;letter-spacing:.01em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);margin:.1em 0 .35em}
+h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .5em}
+h2::after{content:"";display:block;width:72px;height:6px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 12px)}
+h3{font-size:21px;margin:1.5em 0 .4em}
+p,li{max-width:70ch}
+.lede{font-size:21px;line-height:1.5;color:var(--muted)}
+.byline{font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+.drop::first-letter{float:left;font:700 3.3em/1 Cinzel,Georgia,serif;color:var(--leaf);background:var(--band);border:3px solid var(--leaf);box-shadow:4px 4px 0 var(--rule);padding:.08em .14em .02em;margin:.06em .14em 0 0}
+.folio{background:var(--page);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);padding:clamp(14px,2.4vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.part{display:flex;flex-direction:column;gap:6px}
+.part h3{margin:0;display:flex;gap:12px;align-items:baseline}
+.numeral{font:700 30px/1 Cinzel,Georgia,serif;color:var(--red)}
+.part ul{margin:.3em 0 .6em;padding-left:1.1em}
+.tag{display:inline-block;font:500 13px/1.5 "Pixelify Sans",ui-monospace,monospace;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}
+.plan{color:var(--gold);background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+.P{background:var(--purbg);border-left:6px solid var(--pur)}
+.M{background:var(--merbg);border-left:6px solid var(--mer)}
+.btn{display:inline-block;font:600 16px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--band);background:var(--leaf);border:3px solid var(--band);box-shadow:4px 4px 0 var(--rule);padding:12px 18px;text-decoration:none}
+.btn.alt{background:var(--page);color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--rule)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+figure{margin:0}
+figcaption{font-size:16px;color:var(--muted);margin-top:10px}
+img{max-width:100%;height:auto;display:block}
+.shot{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule)}
+.wide{width:min(1240px,calc(100vw - 2*max(5vw,16px)));margin-left:50%;transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--page);border:3px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{background:var(--band);color:var(--leaf);font:500 15px/1.35 "Pixelify Sans",ui-monospace,monospace}
+code{font:15px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;background:color-mix(in srgb,var(--rule) 30%,transparent);padding:1px 5px;overflow-wrap:anywhere}
+pre{background:var(--code);color:#efdfbd;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule);padding:16px 18px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1.2em 0;padding:12px 18px;border-left:6px solid var(--gold);background:color-mix(in srgb,var(--leaf) 14%,transparent)}
+hr{border:0;height:8px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 16px);margin:32px 0}
+details{background:var(--page);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--rule);padding:10px 16px;margin:12px 0}
+summary{font:600 18px/1.4 Cinzel,Georgia,serif;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.controls button,.check button{font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--ink);background:var(--page);border:3px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:44px}
+.controls button[aria-pressed=true]{background:var(--band);color:var(--leaf);border-color:var(--band)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);max-width:70ch}
+.check input{accent-color:var(--red);width:20px;height:20px;margin-top:4px;flex:none}
+.who{font:500 14px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+video{width:100%;display:block;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);background:#000}
+.foot{background:var(--band);color:#cdbb96;border-top:6px solid var(--leaf);font-size:15px;margin-top:40px}
+.foot .wrap{padding-block:24px}
+.foot a{color:var(--leaf)}
+@media(max-width:600px){body{font-size:17px}table{font-size:14px}th,td{padding:7px 6px}.lede{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">The Grey Plague</a><nav class="nav" aria-label="Handoff sections"><a href="../index.html">Home</a><a href="../01-visualize/overview.html">Story map</a><a href="../02-document/guide.html" aria-current=page>Guide</a><a href="../03-showcase/showcase.html">Video</a><a href="../04-prove/test-report.html">Tests</a><a href="../04-prove/changelog.html">Changelog</a><a href="../tool-log.html">Tools</a><a href="../reflection.html">Reflection</a></nav></div></header>
+<main class="wrap">
+<h1>Getting started as a Grey Plague story writer</h1>
+<p><strong>For:</strong> a teammate joining to write, test and fix story content in The Grey Plague: what a character says, when they say it, and where they stand.
+<strong>By:</strong> Lauren, story and world lead. Screenshots are from Lauren's own playtest recording with an outside player (Dec 2026).
+<strong>Time:</strong> about 30 minutes for the workflow below.</p>
+<p>You'll learn the one workflow every story change uses: <strong>find a line in the game, change it in the script, rebuild, and check it in the game.</strong> The example changes what Herald Tobin says the morning after the plague hits.</p>
+<hr />
+<h2>Before you start</h2>
+<p>You need:</p>
+<ol>
+<li><strong>The game installed and able to join our server.</strong> Follow the <a href="https://jwebster019.github.io/rpg-minecraft-skins/">Installation and Setup Guide</a> (CurseForge, the modpack, three small client mods, then join).</li>
+<li><strong>Access to the game's private GitHub repository.</strong> Ask Jack to add you. Everything below happens in its <code>datapacks/</code> folder.</li>
+<li><strong>Python 3</strong> and any text editor. You don't need to know Python: you only edit text between quote marks.</li>
+<li><strong>The story canon.</strong> Read <a href="../01-visualize/overview.html">the story overview</a> first, then Lauren's story handoff of Nov 11, 2026: 41 numbered decisions, D1 to D41. If a change goes against one of them, talk to Lauren first.</li>
+</ol>
+<p><strong>Expected result:</strong> you can join the server, and you can open the repository folder <code>datapacks/generators/dialogue/</code> on your computer.</p>
+<hr />
+<h2>How dialogue works (the one idea to understand)</h2>
+<p>Every story character says something different depending on <strong>where the player is in the story</strong>. Each character has a list of pages and a <strong>ladder of rules</strong>. When a player right-clicks the character, the game reads the ladder top to bottom and opens the first page whose rule fits that player. So two players talking to the same character at the same moment can see different lines.</p>
+<p><img class="shot" loading="lazy" alt="Herald Tobin standing by Brindle's bridge, next to Lauren" src="screenshots/tobin-at-bridge.png" />
+<em>Herald Tobin by Brindle's bridge. What he says depends on how far each player has got.</em></p>
+<hr />
+<h2>The workflow: change what Tobin says after dawn</h2>
+<h3>Step 1. Find the line in the game</h3>
+<ol>
+<li>Play to the morning after "The Night It Hits", or skip there with story tags (see Step 6).</li>
+<li>Right-click Herald Tobin by the bridge.</li>
+</ol>
+<p><strong>Expected result:</strong> Tobin greets you by your own name and offers two buttons.</p>
+<p><img class="shot" loading="lazy" alt="Tobin's dialogue: &quot;We're still breathing,&quot; with the player's name, and the buttons &quot;Which side should I choose?&quot; and &quot;Safe travels, Tobin.&quot;" src="screenshots/dialogue-tobin-choice.png" />
+<em>Tobin's "after the night" page. The game puts the player's name where the script says <code>@initiator</code>; here it greeted our playtester.</em></p>
+<p>Note the page's first words, "We're still breathing". You'll search for them next.</p>
+<h3>Step 2. Find the line in the script</h3>
+<ol>
+<li>Open <code>docs/dialogue.md</code> in the repository. It's the readable script of everything every character says, with the rule ladders, and it's written by the build in Step 4, so it always matches the game.</li>
+<li>Search for "We're still breathing". It's under Herald Tobin, page <code>dawn</code>.</li>
+<li>The script lives in one of six files in <code>datapacks/generators/dialogue/</code>:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lines_brindle.py</code></td>
+<td>Tobin, Bram, Nell, Odo, Marigold (the prologue)</td>
+</tr>
+<tr>
+<td><code>lines_camp.py</code></td>
+<td>The two faction camps in the meadow</td>
+</tr>
+<tr>
+<td><code>lines_highcrest.py</code></td>
+<td>The eight class trainers and Gate Captain Jory Flint</td>
+</tr>
+<tr>
+<td><code>lines_crossroads.py</code></td>
+<td>Hedra and Osric at their Crossroads halls</td>
+</tr>
+<tr>
+<td><code>lines_field.py</code></td>
+<td>Ashby and Tam in the field</td>
+</tr>
+<tr>
+<td><code>lines_reveal.py</code></td>
+<td>The Reveal, the truce, the manor and the ending</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open <code>lines_brindle.py</code> and find <code>def tobin():</code>, then the page that starts <code>n.page('dawn', 'After the night',</code>.</p>
+<p><strong>Expected result:</strong> you see the same words as in the game, inside quote marks, followed by the two buttons.</p>
+<h3>Step 3. Change the words</h3>
+<p>Edit only the text inside the quote marks. Keep three things exactly as they are:</p>
+<ul>
+<li><strong><code>@initiator</code></strong>, which becomes the player's name.</li>
+<li><strong>The page name</strong> (<code>'dawn'</code>) and <strong>the buttons</strong> (<code>B('Which side should I choose?', 'which')</code>). The ladder and the buttons point at page names.</li>
+<li><strong>Matching quote marks.</strong> A line in double quotes can contain an apostrophe ("We're"). If you need a double quote inside, write <code>\"</code>.</li>
+</ul>
+<p><strong>Expected result:</strong> your new line, still inside its quote marks, with nothing else changed. Your editor's diff should show one changed line.</p>
+<h3>Step 4. Rebuild the dialogue</h3>
+<p>From the top folder of the repository, run:</p>
+<pre><code>python3 datapacks/generators/dialogue/build.py
+</code></pre>
+<p><strong>Expected result:</strong> it finishes with no error. It rewrites the character files in <code>datapacks/rpg_story/data/rpg/function/</code> and the readable script <code>docs/dialogue.md</code>. Search <code>docs/dialogue.md</code> again and you'll find your new line.</p>
+<p>Never edit the files in <code>rpg_story/data/</code> by hand. Each starts with a note saying it was generated, and your change would be lost at the next build.</p>
+<h3>Step 5. Make sure the world replaces the old character</h3>
+<p>A character already standing in the world keeps their old lines. Each story character carries a <strong>version tag</strong> (Brindle's are on <code>rpg_skin_v6</code>), and the world removes any copy without the current tag. If your change should reach characters who are already placed, bump the tag as described in <code>datapacks/README.md</code> under "Updating them in a world that already has them". If you're unsure, ask Jack: he handles this at deploy.</p>
+<h3>Step 6. Put it on the server and check it in the game</h3>
+<ol>
+<li>Commit your change on a branch and open a pull request. Jack copies the story datapack to the server and runs <code>/reload</code> (the server keeps a backup first).</li>
+<li>Get to the right point in the story. Play there, or skip ahead with story tags. Tobin's ladder picks his <code>dawn</code> page for a player who has met him, has seen dawn, and hasn't sworn to a side, so an operator can run <code>/tag @s add rpg_met_tobin</code> and <code>/tag @s add rpg_dawn</code> on a test character that hasn't chosen a faction. For later scenes, <code>/function rpg:dev/menu</code> lists jumps to each step of the Reveal and ending.</li>
+<li>Right-click Tobin again.</li>
+</ol>
+<p><strong>Expected result:</strong> Tobin opens the same page with your new words, and the buttons still work.</p>
+<hr />
+<h2>Check your change fits the whole story</h2>
+<p>A line can be right on its own and wrong in the story. Before you call it done:</p>
+<ol>
+<li><strong>Read the quest book around it.</strong> The quest pages tell the same story in prose, so your line shouldn't contradict them.</li>
+</ol>
+<p><img class="shot" loading="lazy" alt="Quest book page &quot;Two Banners at Dawn&quot;: the factions arrive, the Purifiers chain Odo, the Merciful take Nell" src="screenshots/quest-two-banners-at-dawn.png" />
+<em>The quest book's "Two Banners at Dawn": the same moment Tobin's line comes from.</em></p>
+<ol start="2">
+<li><strong>Check both factions.</strong> Purifier and Merciful players see different pages later on. Walk past both camps in the meadow.</li>
+</ol>
+<p><img class="shot" loading="lazy" alt="The two faction camps in the meadow across Brindle's bridge: Purifiers in orange, Merciful in white" src="screenshots/faction-camps-meadow.png" />
+<em>The faction camps in the meadow. Every choice line has a Purifier and a Merciful version.</em></p>
+<ol start="3">
+<li><strong>Check another character's page if your change affects them.</strong> Every character's page works the same way: a portrait, the line, and buttons.</li>
+</ol>
+<p><img class="shot" loading="lazy" alt="High Healer Osric Vane's dialogue page: &quot;Not always. Not yet.&quot; with a Goodbye button" src="screenshots/dialogue-osric.png" />
+<em>An Osric Vane page. Short lines that hint at the secret work best before the Reveal.</em></p>
+<ol start="4">
+<li><strong>Ask Lumina.</strong> Lumina, the AI companion in each player's journal (press G), answers from the story's facts. If you change a story fact, tell Jack, because Lumina's story notes may need the same change.</li>
+</ol>
+<p><img class="shot" loading="lazy" alt="Lumina's journal answering &quot;Who are the Purifiers?&quot; with the story's description of Hedra's faction" src="screenshots/lumina-factions.png" />
+<em>Lumina explaining the Purifiers to our playtester. Her answer has to match the story you write.</em></p>
+<ol start="5">
+<li><strong>Add a dated line to the story changelog</strong> saying what changed and why.</li>
+</ol>
+<hr />
+<h2>Also common: fix where a character stands</h2>
+<p>Playtests often find a character in an awkward spot: half inside a hill, hidden behind grass, or off the path players walk. On Nov 30 the Merciful camp stood half inside the ground on its side of the meadow; it was moved one block up and the tall grass around both camps was cleared.</p>
+<ol>
+<li><strong>Find the right spot in game.</strong> Stand exactly where the character should be, facing the way they should face, and press F3. Note your block position (x, y, z) and the direction you face.</li>
+<li><strong>Find where their spot is set.</strong>
+   - Act I and later characters (trainers, Crossroads halls, the field, the Reveal): the <code>SPOTS</code> list at the top of their <code>lines_*.py</code> file. Each entry is <code>(x, y, z, facing, note)</code>.
+   - Tobin, Odo and Nell in Brindle: <code>rpg:brindle/presence</code>, a hand-written function in <code>datapacks/rpg_story/data/rpg/function/brindle/presence.mcfunction</code>.
+   - Bram and Marigold: placed once per world. To move them, an operator stands on the new spot and runs <code>/function rpg:brindle/bram</code> (or <code>marigold</code>).</li>
+<li><strong>Change the numbers, rebuild, and bump the version tag</strong> (Steps 4 and 5 above), so the old copy in the world is replaced.</li>
+<li><strong>Walk the path a new player takes</strong> to that character and check: can they see the character from the road, reach them without climbing, and right-click them without hitting a block?</li>
+</ol>
+<p><strong>Expected result:</strong> the character stands on the new spot after the server reloads, facing the right way, with nothing in the way.</p>
+<hr />
+<h2>Troubleshooting</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The character still says the old line</td>
+<td>The old copy is still standing, or the server hasn't reloaded</td>
+<td>Bump the version tag (Step 5), and ask Jack to run <code>/reload</code></td>
+</tr>
+<tr>
+<td>A different page opens than you expected</td>
+<td>The ladder is read top to bottom and the first match wins</td>
+<td>In <code>docs/dialogue.md</code>, find the character's ladder and check which rule fits your player first</td>
+</tr>
+<tr>
+<td><code>build.py</code> stops with a <code>SyntaxError</code></td>
+<td>A quote mark inside the line ends it early</td>
+<td>Write <code>\"</code> for a double quote inside double quotes, then run it again</td>
+</tr>
+<tr>
+<td>The page shows <code>@initiator</code> as text</td>
+<td>The tag was misspelled</td>
+<td>It must be exactly <code>@initiator</code></td>
+</tr>
+<tr>
+<td>After <code>/reload</code>, the character doesn't respond at all</td>
+<td>A function failed to load</td>
+<td>Ask Jack to check the server log for the function's name</td>
+</tr>
+<tr>
+<td>Odo isn't chained in the Purifier camp</td>
+<td>His burning plays once per player. Your character already has <code>rpg_saw_odo</code></td>
+<td>Run <code>/tag @s remove rpg_saw_odo</code> (keep <code>rpg_dawn</code>, no faction) and walk up to the camp in daytime. Our Dec 3 test hit exactly this</td>
+</tr>
+<tr>
+<td>Your line contradicts a later scene</td>
+<td>Story facts are spread across characters and quests</td>
+<td>Search <code>docs/dialogue.md</code> and the quest book for the names or facts you changed</td>
+</tr>
+</tbody>
+</table></div>
+<h2>FAQ</h2>
+<p><strong>Can I change Lauren's exact words?</strong> Yes. Her script is the canon for what happens in the story, and her lines are a guide that can be reworded to fit play. Don't change a numbered decision without talking to her.</p>
+<p><strong>Can I add a brand-new character?</strong> Yes, but it's more than a line change: they need a look in <code>base/</code>, a spot in the world, and a version tag. Start by copying the closest existing character in the same <code>lines_*.py</code> file, and ask Jack to place them.</p>
+<p><strong>Where is the map of places?</strong> The story overview lists each story place and its Falcon's Rock town, and <code>world-design/storyline.md</code> has coordinates for the main ones.</p>
+</main>
+<footer class="foot"><div class="wrap">A handoff for the next story writer, by Lauren (GitHub: laurendian04), Dec 2026. Map: Falcon's Rock by Studio-Winthor.
+Built with Claude (AI) from the project's files and Lauren's playtest recording; every screenshot and clip is real gameplay.</div></footer>
+</body>
+</html>

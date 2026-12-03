@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Showcase video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a teammate's handoff, warm and practical
+   IDEA an illuminated story ledger, kept by a scribe who also builds in blocks
+   PICTURE the story-flow folio, drawn large on the home page
+   COLOUR vellum ground, iron-gall ink, gold leaf, vermilion rubrics; Purifier orange and Merciful ultramarine
+   TYPE Cinzel for titles, EB Garamond for reading, Pixelify Sans for labels, buttons and tags
+   LAYOUT ink header band, then one reading column with wide folios breaking out; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe2c4,#17110b);--page:light-dark(#f8eed6,#21180f);--ink:light-dark(#2a1d12,#efdfbd);--muted:light-dark(#6b5638,#bba57f);
+--rule:light-dark(#b9a37a,#5a4630);--gold:light-dark(#b88a1e,#e3c25b);--leaf:#e3c25b;--red:light-dark(#a8321f,#e5806a);
+--pur:light-dark(#b4541f,#e8925a);--purbg:light-dark(#f3d3b4,#47291a);--mer:light-dark(#2b4a8b,#93b3ee);--merbg:light-dark(#d3ddef,#1b2a45);
+--ok:light-dark(#3f6b2a,#9fd486);--okbg:light-dark(#dcebc8,#22351a);--band:#22180f;--bandink:#efdfbd;--code:#1c140d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);border-bottom:6px solid var(--leaf);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:14px}
+.brand{font:700 20px/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--leaf);text-decoration:none;margin-right:auto}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace}
+.nav a{color:var(--bandink);text-decoration:none;padding:2px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--leaf)}
+.pixrule{height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px);margin:28px 0}
+main{padding-block:clamp(24px,4vw,48px)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.12;letter-spacing:.01em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);margin:.1em 0 .35em}
+h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .5em}
+h2::after{content:"";display:block;width:72px;height:6px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 12px)}
+h3{font-size:21px;margin:1.5em 0 .4em}
+p,li{max-width:70ch}
+.lede{font-size:21px;line-height:1.5;color:var(--muted)}
+.byline{font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+.drop::first-letter{float:left;font:700 3.3em/1 Cinzel,Georgia,serif;color:var(--leaf);background:var(--band);border:3px solid var(--leaf);box-shadow:4px 4px 0 var(--rule);padding:.08em .14em .02em;margin:.06em .14em 0 0}
+.folio{background:var(--page);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);padding:clamp(14px,2.4vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.part{display:flex;flex-direction:column;gap:6px}
+.part h3{margin:0;display:flex;gap:12px;align-items:baseline}
+.numeral{font:700 30px/1 Cinzel,Georgia,serif;color:var(--red)}
+.part ul{margin:.3em 0 .6em;padding-left:1.1em}
+.tag{display:inline-block;font:500 13px/1.5 "Pixelify Sans",ui-monospace,monospace;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}
+.plan{color:var(--gold);background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+.P{background:var(--purbg);border-left:6px solid var(--pur)}
+.M{background:var(--merbg);border-left:6px solid var(--mer)}
+.btn{display:inline-block;font:600 16px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--band);background:var(--leaf);border:3px solid var(--band);box-shadow:4px 4px 0 var(--rule);padding:12px 18px;text-decoration:none}
+.btn.alt{background:var(--page);color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--rule)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+figure{margin:0}
+figcaption{font-size:16px;color:var(--muted);margin-top:10px}
+img{max-width:100%;height:auto;display:block}
+.shot{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule)}
+.wide{width:min(1240px,calc(100vw - 2*max(5vw,16px)));margin-left:50%;transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--page);border:3px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{background:var(--band);color:var(--leaf);font:500 15px/1.35 "Pixelify Sans",ui-monospace,monospace}
+code{font:15px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;background:color-mix(in srgb,var(--rule) 30%,transparent);padding:1px 5px;overflow-wrap:anywhere}
+pre{background:var(--code);color:#efdfbd;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule);padding:16px 18px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1.2em 0;padding:12px 18px;border-left:6px solid var(--gold);background:color-mix(in srgb,var(--leaf) 14%,transparent)}
+hr{border:0;height:8px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 16px);margin:32px 0}
+details{background:var(--page);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--rule);padding:10px 16px;margin:12px 0}
+summary{font:600 18px/1.4 Cinzel,Georgia,serif;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.controls button,.check button{font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--ink);background:var(--page);border:3px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:44px}
+.controls button[aria-pressed=true]{background:var(--band);color:var(--leaf);border-color:var(--band)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);max-width:70ch}
+.check input{accent-color:var(--red);width:20px;height:20px;margin-top:4px;flex:none}
+.who{font:500 14px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+video{width:100%;display:block;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);background:#000}
+.foot{background:var(--band);color:#cdbb96;border-top:6px solid var(--leaf);font-size:15px;margin-top:40px}
+.foot .wrap{padding-block:24px}
+.foot a{color:var(--leaf)}
+@media(max-width:600px){body{font-size:17px}table{font-size:14px}th,td{padding:7px 6px}.lede{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">The Grey Plague</a><nav class="nav" aria-label="Handoff sections"><a href="../index.html">Home</a><a href="../01-visualize/overview.html">Story map</a><a href="../02-document/guide.html">Guide</a><a href="../03-showcase/showcase.html" aria-current=page>Video</a><a href="../04-prove/test-report.html">Tests</a><a href="../04-prove/changelog.html">Changelog</a><a href="../tool-log.html">Tools</a><a href="../reflection.html">Reflection</a></nav></div></header>
+<main class="wrap">
+<p class="byline">Part III · 63 seconds · captions throughout · no audio</p>
+<h1>Showcase: from a line in the game to a line in the script</h1>
+<p class="lede">A new story writer's problem, the story they'll be working in, the one workflow they'll use, and what it gets them. All gameplay is Lauren's own playtest recording.</p>
+<video controls preload="metadata" poster="poster.jpg" src="showcase.mp4">Your browser can't play this video. <a href="showcase.mp4">Download showcase.mp4</a>.</video>
+<h2>The four scenes</h2>
+<div class="scroll"><table>
+<tr><th>Time</th><th>Scene</th><th>What you see</th></tr>
+<tr><td>0:00</td><td>1 · The problem</td><td>The night the plague reaches Brindle, then dawn: every part of the story is told by characters, and each player hears a different line.</td></tr>
+<tr><td>0:12</td><td>2 · The story map</td><td>The story-flow infographic, animated from the prologue out to all six stages.</td></tr>
+<tr><td>0:22</td><td>3 · The workflow</td><td>Herald Tobin's line in game, the same words in the real script file, a real rebuild in the terminal, then Tobin's next page in game.</td></tr>
+<tr><td>0:48</td><td>4 · The result</td><td>The Purifier camp with Odo chained at dawn, and Lumina answering from the same story.</td></tr>
+</table></div>
+<h2>How it was made</h2>
+<ul>
+<li><strong>Footage:</strong> Lauren's screen recording of a playtest with an outside player, December 2026 (18 minutes). Seven moments were cut from it with FFmpeg, listed with their source times in <a href="source/edit.json">edit.json</a>.</li>
+<li><strong>Edit:</strong> Remotion 4.0.548, laid out in code by Claude (AI) from Lauren's choice of moments: scene labels, captions, the animated story map, and the script and terminal cards. The script lines and the terminal output are copied from the real repository and a real run of the dialogue build.</li>
+<li><strong>Rebuild it:</strong> run <code>python3 cut-clips.py "Extra Grey Plague Clips.mp4"</code> in <code>source/</code>, then <code>npm ci</code> and <code>npm run render</code> in <code>source/remotion/</code>.</li>
+</ul>
+
+</main>
+<footer class="foot"><div class="wrap">A handoff for the next story writer, by Lauren (GitHub: laurendian04), Dec 2026. Map: Falcon's Rock by Studio-Winthor.
+Built with Claude (AI) from the project's files and Lauren's playtest recording; every screenshot and clip is real gameplay.</div></footer>
+</body>
+</html>

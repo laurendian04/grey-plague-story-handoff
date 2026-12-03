@@ -1,0 +1,83 @@
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero .seal{justify-self:end;width:min(100%,300px)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .seal{display:none}}
+.status td:first-child{white-space:nowrap}
+</style>
+<section class="hero">
+  <div>
+    <p class="byline">A handoff by Lauren · story and world lead · December 2026</p>
+    <h1>The Grey Plague: a story writer's handoff</h1>
+    <p class="lede">For the next teammate who writes, tests and fixes the story of our Minecraft RPG: what each character says, when they say it, and where they stand.</p>
+    <div class="btns"><a class="btn" href="02-document/guide.html">Start with the guide</a><a class="btn alt" href="03-showcase/showcase.html">Watch the 63-second video</a></div>
+  </div>
+  <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="A pixel-art golden apple, the cure in the story">
+    <rect x="0" y="0" width="120" height="120" fill="none"/>
+    <g shape-rendering="crispEdges">
+      <rect x="56" y="12" width="8" height="16" fill="#5a3a1a"/><rect x="64" y="16" width="20" height="8" fill="#4f8a2f"/><rect x="72" y="8" width="12" height="8" fill="#4f8a2f"/>
+      <rect x="36" y="28" width="48" height="8" fill="#c9971f"/><rect x="28" y="36" width="64" height="8" fill="#e3b93a"/>
+      <rect x="20" y="44" width="80" height="40" fill="#e3c25b"/><rect x="28" y="84" width="64" height="8" fill="#c9971f"/><rect x="36" y="92" width="48" height="8" fill="#a8791a"/>
+      <rect x="32" y="48" width="12" height="20" fill="#fff3c0"/><rect x="44" y="44" width="8" height="8" fill="#fff3c0"/>
+      <rect x="84" y="52" width="8" height="28" fill="#c9971f"/>
+    </g>
+  </svg>
+</section>
+
+<div class="pixrule" aria-hidden="true"></div>
+
+<figure class="wide">
+  <img class="shot" src="01-visualize/story-flow.svg" alt="Story flow infographic: six stages from the prologue in Brindle to the ending, with Purifier steps in orange, Merciful steps in blue, and the twist that the cure really works.">
+  <figcaption>The whole story on one page: six stages, two factions that split at the choice and meet again at the truce. Built from Lauren's 41 story decisions.</figcaption>
+</figure>
+
+<h2>What's in this handoff</h2>
+<div class="grid">
+  <div class="folio part">
+    <h3><span class="numeral">I</span> See the story</h3>
+    <ul>
+      <li><a href="01-visualize/story-flow.svg">Story-flow infographic</a> (SVG, <a href="01-visualize/source/build_story_flow.py">its source</a>)</li>
+      <li><a href="01-visualize/overview.html">Interactive overview</a>: filter characters by side and act, open each stage, a writer's checklist</li>
+      <li><a href="01-visualize/text-summary.html">The same facts as plain text</a>, for comparison</li>
+    </ul>
+    <p><span class="tag ok">Ready</span></p>
+  </div>
+  <div class="folio part">
+    <h3><span class="numeral">II</span> Change it safely</h3>
+    <ul>
+      <li><a href="02-document/guide.html">The story writer's guide</a>: find a line in game, change it in the script, rebuild, check it in game</li>
+      <li>Fixing where a character stands</li>
+      <li>Troubleshooting and FAQ, with real screenshots from Lauren's playtest</li>
+    </ul>
+    <p><span class="tag ok">Ready</span> <span class="tag ok">Checked in game Dec 3</span></p>
+  </div>
+  <div class="folio part">
+    <h3><span class="numeral">III</span> Watch it</h3>
+    <ul>
+      <li><a href="03-showcase/showcase.html">63-second video</a> in four scenes: the problem, the story map, the workflow, the result</li>
+      <li>Edited in Remotion from Lauren's playtest footage; <a href="03-showcase/source/edit.json">edit source</a> included</li>
+    </ul>
+    <p><span class="tag ok">Ready</span></p>
+  </div>
+  <div class="folio part">
+    <h3><span class="numeral">IV</span> Prove it</h3>
+    <ul>
+      <li><a href="04-prove/test-report.html">Test report</a>: two workflows and a comparison, run by Claude in the real game</li>
+      <li><a href="04-prove/changelog.html">Story changelog</a> from Git history, and <a href="04-prove/changelog-update-prompt.html">how to update it</a></li>
+    </ul>
+    <p><span class="tag ok">Changelog ready</span> <span class="tag ok">Tests run Dec 3</span></p>
+  </div>
+</div>
+
+<h2>Also here</h2>
+<div class="grid">
+  <div class="folio"><h3 style="margin-top:0"><a href="tool-log.html">Tool log</a></h3><p>Every tool Lauren used or explored, what it made, and what she corrected by hand.</p></div>
+  <div class="folio"><h3 style="margin-top:0"><a href="reflection.html">Reflection</a></h3><p>Who this is for, which tools helped, and how the text and visual versions compare.</p></div>
+</div>
+
+<h2>Where things stand</h2>
+<div class="scroll"><table class="status">
+<tr><th>Part</th><th>Status</th></tr>
+<tr><td>The story itself</td><td><span class="tag ok">Built</span> Every stage from Brindle to the Vane Estate is playable on the team's server (Nov 29, 2026).</td></tr>
+<tr><td>Guide</td><td><span class="tag ok">Checked</span> Every file name and command was checked against the game's repository. <span class="tag ok">Checked in game</span> The skip-ahead tags and the pages they open were confirmed in the Dec 3 test run.</td></tr>
+<tr><td>Tests</td><td><span class="tag ok">Run Dec 3</span> Claude ran both workflows and the comparison in the real game. Everything passed except one step: Odo was missing because the test character had already seen his scene, which is a mistake in the test. <span class="tag plan">Not re-run</span> Odo's scene.</td></tr>
+</table></div>

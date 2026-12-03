@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Agent test notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a teammate's handoff, warm and practical
+   IDEA an illuminated story ledger, kept by a scribe who also builds in blocks
+   PICTURE the story-flow folio, drawn large on the home page
+   COLOUR vellum ground, iron-gall ink, gold leaf, vermilion rubrics; Purifier orange and Merciful ultramarine
+   TYPE Cinzel for titles, EB Garamond for reading, Pixelify Sans for labels, buttons and tags
+   LAYOUT ink header band, then one reading column with wide folios breaking out; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe2c4,#17110b);--page:light-dark(#f8eed6,#21180f);--ink:light-dark(#2a1d12,#efdfbd);--muted:light-dark(#6b5638,#bba57f);
+--rule:light-dark(#b9a37a,#5a4630);--gold:light-dark(#b88a1e,#e3c25b);--leaf:#e3c25b;--red:light-dark(#a8321f,#e5806a);
+--pur:light-dark(#b4541f,#e8925a);--purbg:light-dark(#f3d3b4,#47291a);--mer:light-dark(#2b4a8b,#93b3ee);--merbg:light-dark(#d3ddef,#1b2a45);
+--ok:light-dark(#3f6b2a,#9fd486);--okbg:light-dark(#dcebc8,#22351a);--band:#22180f;--bandink:#efdfbd;--code:#1c140d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);border-bottom:6px solid var(--leaf);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:14px}
+.brand{font:700 20px/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--leaf);text-decoration:none;margin-right:auto}
+.nav{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace}
+.nav a{color:var(--bandink);text-decoration:none;padding:2px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--leaf)}
+.pixrule{height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px);margin:28px 0}
+main{padding-block:clamp(24px,4vw,48px)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.12;letter-spacing:.01em;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);margin:.1em 0 .35em}
+h2{font-size:clamp(24px,3vw,32px);margin:1.8em 0 .5em}
+h2::after{content:"";display:block;width:72px;height:6px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 12px)}
+h3{font-size:21px;margin:1.5em 0 .4em}
+p,li{max-width:70ch}
+.lede{font-size:21px;line-height:1.5;color:var(--muted)}
+.byline{font:500 15px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+.drop::first-letter{float:left;font:700 3.3em/1 Cinzel,Georgia,serif;color:var(--leaf);background:var(--band);border:3px solid var(--leaf);box-shadow:4px 4px 0 var(--rule);padding:.08em .14em .02em;margin:.06em .14em 0 0}
+.folio{background:var(--page);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);padding:clamp(14px,2.4vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.part{display:flex;flex-direction:column;gap:6px}
+.part h3{margin:0;display:flex;gap:12px;align-items:baseline}
+.numeral{font:700 30px/1 Cinzel,Georgia,serif;color:var(--red)}
+.part ul{margin:.3em 0 .6em;padding-left:1.1em}
+.tag{display:inline-block;font:500 13px/1.5 "Pixelify Sans",ui-monospace,monospace;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}
+.plan{color:var(--gold);background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+.P{background:var(--purbg);border-left:6px solid var(--pur)}
+.M{background:var(--merbg);border-left:6px solid var(--mer)}
+.btn{display:inline-block;font:600 16px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--band);background:var(--leaf);border:3px solid var(--band);box-shadow:4px 4px 0 var(--rule);padding:12px 18px;text-decoration:none}
+.btn.alt{background:var(--page);color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--rule)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+figure{margin:0}
+figcaption{font-size:16px;color:var(--muted);margin-top:10px}
+img{max-width:100%;height:auto;display:block}
+.shot{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule)}
+.wide{width:min(1240px,calc(100vw - 2*max(5vw,16px)));margin-left:50%;transform:translateX(-50%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--page);border:3px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{background:var(--band);color:var(--leaf);font:500 15px/1.35 "Pixelify Sans",ui-monospace,monospace}
+code{font:15px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;background:color-mix(in srgb,var(--rule) 30%,transparent);padding:1px 5px;overflow-wrap:anywhere}
+pre{background:var(--code);color:#efdfbd;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--rule);padding:16px 18px;overflow-x:auto}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1.2em 0;padding:12px 18px;border-left:6px solid var(--gold);background:color-mix(in srgb,var(--leaf) 14%,transparent)}
+hr{border:0;height:8px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 16px);margin:32px 0}
+details{background:var(--page);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--rule);padding:10px 16px;margin:12px 0}
+summary{font:600 18px/1.4 Cinzel,Georgia,serif;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.controls button,.check button{font:500 15px/1 "Pixelify Sans",ui-monospace,monospace;color:var(--ink);background:var(--page);border:3px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:44px}
+.controls button[aria-pressed=true]{background:var(--band);color:var(--leaf);border-color:var(--band)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);max-width:70ch}
+.check input{accent-color:var(--red);width:20px;height:20px;margin-top:4px;flex:none}
+.who{font:500 14px/1.4 "Pixelify Sans",ui-monospace,monospace;color:var(--muted)}
+video{width:100%;display:block;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--rule);background:#000}
+.foot{background:var(--band);color:#cdbb96;border-top:6px solid var(--leaf);font-size:15px;margin-top:40px}
+.foot .wrap{padding-block:24px}
+.foot a{color:var(--leaf)}
+@media(max-width:600px){body{font-size:17px}table{font-size:14px}th,td{padding:7px 6px}.lede{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">The Grey Plague</a><nav class="nav" aria-label="Handoff sections"><a href="../../index.html">Home</a><a href="../../01-visualize/overview.html">Story map</a><a href="../../02-document/guide.html">Guide</a><a href="../../03-showcase/showcase.html">Video</a><a href="../../04-prove/test-report.html">Tests</a><a href="../../04-prove/changelog.html">Changelog</a><a href="../../tool-log.html">Tools</a><a href="../../reflection.html">Reflection</a></nav></div></header>
+<main class="wrap">
+<h1>Grey Plague: agent-run in-game test results</h1>
+<blockquote>
+<p>These are the testing agent's own notes, unedited except that the machine names and the server address are removed. The same session also ran teammate Jack's two tests (J1, J2) for his separate package. Their screenshots are in his package, not here. Lauren's tests are L1, L2 and L3.</p>
+</blockquote>
+<p>Part 4 (agent-operated test workflows), "Make AI Outputs Useful".
+Claude (desktop app, computer use) ran the real Minecraft client and recorded what happened. Failures are written down as they first happened. Retries are listed separately.</p>
+<h2>Environment</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine</td>
+<td>Lauren's PC. The prompt was written for Jack's desktop. Lauren chose to run all four tests here, on her account.</td>
+</tr>
+<tr>
+<td>Launcher</td>
+<td>CurseForge, instance "RPG Template"</td>
+</tr>
+<tr>
+<td>Minecraft</td>
+<td>1.21.1</td>
+</tr>
+<tr>
+<td>NeoForge</td>
+<td>21.1.259 (37 mods, shown on the title screen)</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>The team's server, through its tunnel address (left out here)</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>laurendian1 (operator)</td>
+</tr>
+<tr>
+<td>Date / time</td>
+<td>2026-12-03, joined about 14:31 Central (CST). Tests ran 14:32 to 15:02.</td>
+</tr>
+<tr>
+<td>Resource packs</td>
+<td>Server pack plus RupeePack, so Lightman's coins show as rupees: Green Rupee = copper, Blue = 10 Green, Red = 10 Blue</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Test order (changed from the prompt)</h3>
+<p>The prompt says J2 first, then J1. This account started in the dawn state (<code>rpg_dawn</code>, met Tobin and Bram, no faction), and the server blocks leaving Brindle until the player has sworn to a faction ("You can't leave Brindle until you've sworn to a faction."). So the tests ran in this order:
+1. L1, L2 and L3-A (they need the current state).
+2. L3-B, which adds <code>faction_purifier</code>.
+3. J2, while <code>faction_purifier</code> was still set, because that tag lifts the travel lock.
+4. Removed <code>faction_purifier</code> (L3's cleanup step).
+5. J1 last, because its reset wipes the inventory. Lauren approved the reset in chat.</p>
+<h3>How NPCs were clicked</h3>
+<p>Every mouse click sent by the computer-use tool turned the in-game camera to the ground, so a mouse right-click never reached the NPC. For the test run, <strong>Use Item/Place Block was bound to H</strong>. I faced each NPC with <code>/tp</code> (fixed position and angles) and pressed H. Afterwards the binding was <strong>reset to Right Button</strong>. This is a limit of the test harness, not a game bug. The first try at Tobin opened the quest book I was holding, and the next two clicks hit the ground. None of these opened a dialogue, so they are not counted as test results.</p>
+<hr />
+<h2>J2: waystone travel charges coins</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Result</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V shows the wallet balance</td>
+<td>Chat: "No wallet equipped to your wallet slot. Cannot open wallet." The account had no wallet. Its coins were loose in the inventory: 70 Green, 27 Blue, 1 Red (= 440 copper). XP level 11.</td>
+<td><strong>FAIL</strong> (no wallet)</td>
+<td><code>jack/J2-1-wallet-before.png</code>, <code>jack/J2-1b-inventory-before.png</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Travel between two found waystones at least ~200 blocks apart succeeds</td>
+<td>Stood at <strong>Old Mott</strong> (-900, 65, 789) and picked <strong>Brindle</strong> (1717 m). Refused: "You need 3 [Blue] 9 [Green] to travel there." (= 39 copper) while carrying 440 copper in the inventory. Inventory coins are not counted.</td>
+<td><strong>FAIL</strong></td>
+<td><code>jack/J2-2-travel-refused-with-coins.png</code></td>
+</tr>
+<tr>
+<td>2 (retry)</td>
+<td>(same)</td>
+<td>Retry with the setup changed: <code>/give @s lightmanscurrency:wallet_copper</code>, put it in the Curios <strong>Wallet</strong> slot (shift-click did not equip it), and moved all coins into it. Travel Old Mott → Brindle <strong>succeeded</strong>.</td>
+<td>PASS on retry</td>
+<td><code>jack/J2-1-retry-wallet-before.png</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Balance drops by 5 + 2 per 100 blocks, XP unchanged</td>
+<td>Wallet before: 70 Green, 27 Blue, 1 Red = 440. After: 61 Green, 24 Blue, 1 Red = 401. <strong>Charged 39</strong> = 5 + 2×17 (1717 blocks). XP level 11 before and after.</td>
+<td><strong>PASS</strong> (with wallet)</td>
+<td><code>jack/J2-3-wallet-after.png</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>With no coins, travel is refused with a message</td>
+<td>Moved all coins (wallet → inventory → a temporary chest placed with <code>/setblock 169 63 -585 chest</code>), including the 32 Chocolate Gold Coins. At the Brindle waystone I picked Old Mott (1714 m): "You need 3 [Blue] 9 [Green] to travel there." Then I took the coins back, put the rupees back in the wallet and removed the chest (<code>/setblock … air</code>).</td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J2-4-refused.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>J2 notes:
+- The price formula is right, in both the refusal message and the actual charge.
+- <strong>Bug or design gap:</strong> coins only count when they are in an equipped wallet. A player with coins in the inventory but no wallet cannot travel, and the message ("You need 3 9") doesn't say a wallet is needed.
+- The waystone menu doesn't show the price before you click.
+- The wallet slot is a Curios slot, opened with the small button on the player preview. Shift-clicking the wallet did not put it there.
+- <code>/waystones list laurendian1</code> showed one owned waystone: "Old Mott".</p>
+<h2>J1: a new player joins and starts the story (reset approved by Lauren)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Result</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reset runs, then the main menu loads with no missing-mods screen</td>
+<td><code>/function rpg:dev/reset_me</code> → "Class, story tags, quests and inventory reset. The camps and the night are shared: an op runs /function rpg:dev/reset_world for those, when nobody is mid-story." followed by "Welcome to Brindle." and its guide lines. Disconnected, then Back to the title screen. Title screen shows Minecraft 1.21.1 / NeoForge 21.1.259 (37 mods), with no missing-mods screen.</td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J1-1-menu.png</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Resource pack prompt (or silent load), spawn in Brindle</td>
+<td>No prompt (the pack was accepted earlier), so it loaded silently. Spawned at 181.5, 64, -583.5 near Herald Tobin. The inventory held only the quest book.</td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J1-2-spawn.png</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Inventory → quest book button shows the welcome quest</td>
+<td>The book button opened FTB Quests. The first quest is highlighted: <strong>"Answer the Summons 50%", "A new arrival."</strong> The other quests are locked. No quest is literally titled "Welcome".</td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J1-3-quests.png</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tobin's dialogue opens. "I've come to answer the Queen's call." completes the first quest</td>
+<td>Dialogue: "Welcome to Brindle, laurendian1! Herald Tobin, at your service. You'll have come about the Queen's summons, I expect." Buttons: "I've come to answer the Queen's call." / "Just passing through." Clicked the first one. Toast: <strong>"Quest completed! Answer the Summons"</strong>. Next page starts "Then you're more than welcome. The Crown wants adventurers, and they say there's sickness in the outlying villages, tho…" (still typing out). Buttons: "Who lives here?" / "Thank you."</td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J1-4-tobin.png</code>, <code>jack/J1-4b-quest-completed.png</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>K opens the class tree. Picking a class gives the starter kit and completes the Path quest</td>
+<td>The Skills screen showed 8 classes and "Points left: 1/1". Picked <strong>Mage</strong>. Toast: <strong>"Quest completed! Path of the Mage"</strong>, Points left 0/0, and a new Mage tab appeared. Inventory now has a Leather Tunic and 2 Potions of Healing.</td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J1-5-class.png</code>, <code>jack/J1-5b-starter-kit.png</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>G → ask Lumina "What should I do next?" → she answers</td>
+<td>Lumina's Journal opened. Answer: <strong>"Next, talk to Herald Tobin by the bridge (x 164, z -580) to ask about the Crown's purse."</strong></td>
+<td><strong>PASS</strong></td>
+<td><code>jack/J1-6-lumina.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>J1 notes:
+- The reset does not clear Lumina's Journal. An earlier exchange from before the reset was still shown above the new one.
+- In this instance's <code>options.txt</code>, <strong>G is bound to three things</strong>: Curios open, the JourneyMap entity-name toggle, and the rpg_guide journal. The journal opened fine here, but the shared key is worth fixing.
+- The reset also removed the wallet and coins from J2. That was expected, and Lauren approved it.</p>
+<h2>L1: a character's line follows the player's place in the story</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Result</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tags added/removed</td>
+<td>The two <code>add</code> commands replied "Target either already has the tag or has too many tags", and the two <code>remove</code> commands replied "Target does not have this tag". The account already had <code>rpg_met_tobin</code> and <code>rpg_dawn</code> and no faction. <code>/tag @s list</code> confirmed this.</td>
+<td><strong>PASS</strong> (state already correct)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tobin's dawn line and two buttons</td>
+<td>"We're still breathing, laurendian1. That's more than some can say. I'll not forget that night. Look at them, setting up camp across my bridge like it's market day. Hear them both out before you pick. Then get yourself to Highcrest: your trainer's waiting. I ride for the castle today. The Queen needs to hear what happened here." Buttons: "Which side should I choose?" / "Safe travels, Tobin."</td>
+<td><strong>PASS</strong></td>
+<td><code>lauren/L1-2-tobin-dawn.png</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The "Which side" reply</td>
+<td>"Me? I'm the Crown's herald. I announce sides, I don't pick them. Listen to both. Then listen to your gut." Remaining button: "Safe travels, Tobin."</td>
+<td><strong>PASS</strong></td>
+<td><code>lauren/L1-3-tobin-which.png</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Word-for-word match</td>
+<td>Page 1 matches the expected opening word for word, and the "..." continues as quoted above. Page 2 matches exactly.</td>
+<td><strong>PASS</strong></td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tobin stands at 164.5, 63, -580.5.</p>
+<h2>L2: the dawn scene and the faction camps appear for the right player</h2>
+<p><code>/time set day</code> → "Set the time to 1000".</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Result</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Both camps with all named NPCs</td>
+<td>All present. Positions from <code>tellraw</code>: Marshal Hedra Coll (170.5, 63, -572.5), Sergeant Wil Ashby (168.5, 63, -570.5), 2× Purifier Soldier (168.5, -574.5 / 167.5, -572.5), High Healer Osric Vane (174.5, 64, -572.5), Brother Tam Wexley (176.5, 63, -570.5), 2× Merciful Acolyte (176.5, -574.5 / 177.5, -572.5).</td>
+<td><strong>PASS</strong></td>
+<td><code>lauren/L2-1-camps.png</code> (HUD hidden), <code>lauren/L2-1-camps-labels.png</code> (with name tags)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Odo the baker chained by the Purifiers near 166.5 63 -569.5</td>
+<td><strong>Odo is not there.</strong> <code>/execute if entity @e[name="Odo"]</code> → "Test failed". Listing all <code>easy_npc:humanoid</code> entities out to 400 blocks found only Bram Cotter and Gate Captain Jory Flint besides the camp NPCs. Within 4 blocks of 166.5 63 -569.5 there are 2 entities, which are Sergeant Ashby and a Purifier Soldier. The account has tags <code>rpg_saw_odo</code> and <code>rpg_met_odo</code>.</td>
+<td><strong>FAIL</strong></td>
+<td><code>lauren/L2-2-odo.png</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hedra's and Osric's own pages</td>
+<td>Hedra: "You held Marigold's door through the night, laurendian1. Good. Most run." Buttons: "Why chain them in the sun?" / "I'll swear to the Purifiers." / "Not now." Osric: "Ah. You're the one who stood at the old woman's door. Brave. You look tired, laurendian1." Buttons: "What will you do with them?" / "I'll take the Merciful's promise." / "Not now." Both are the opening pages, not <code>back</code>. I closed both with Esc and made no choice.</td>
+<td><strong>PASS</strong></td>
+<td><code>lauren/L2-3-hedra.png</code>, <code>lauren/L2-3-osric.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>L2 note: Hedra's "Why chain them in the sun?" and Bram's line about "what they're doing to Odo" both point to a chained Odo, but no Odo entity exists in the world. Possible causes: the NPC was removed or never spawned, the <code>reset_world</code> function needs rerunning, or he is despawned or hidden for this story state. Not investigated further.</p>
+<h2>L3: Bram, two story states</h2>
+<p>Both shots were taken at the same spot (82.5, 66, -587, facing Bram at 82.5, 66, -589.5) in daytime.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Setup</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Result</th>
+<th>Screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>/tag @s add rpg_met_bram</code> (already had it), <code>rpg_dawn</code>, no faction</td>
+<td>"<name>. You held. Good. That's good. They took my Nell..." plus 3 replies</td>
+<td>"laurendian1. You held. Good. That's good. They took my Nell. The healer in white knelt in the mud and promised me she'd come home whole. And the ones in orange would have done to her what they're doing to Odo." Replies: "Where did they take her?" / "She's in good hands." / "I'm sorry, Bram."</td>
+<td><strong>PASS</strong></td>
+<td><code>lauren/L3-A-bram-dawn.png</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>/tag @s add faction_purifier</code></td>
+<td>"You went with the chains. I don't blame you, not after what I saw at Marigold's door..."</td>
+<td>"You went with the chains. I don't blame you, not after what I saw at Marigold's door. But if you ever see that wagon on the road, you keep your chains away from it." Reply: "Goodbye."</td>
+<td><strong>PASS</strong></td>
+<td><code>lauren/L3-B-bram-purifier.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Afterwards: <code>/tag @s remove faction_purifier</code>. This ran after J2, which needed the tag to leave Brindle.</p>
+<hr />
+<h2>Summary</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J2 waystone cost</td>
+<td>Steps 1–2 <strong>FAIL</strong> without a wallet (inventory coins ignored). With a wallet: charge exactly 39 = 5 + 2×17, XP unchanged, refused when empty → <strong>PASS on retry</strong></td>
+</tr>
+<tr>
+<td>J1 new player</td>
+<td><strong>PASS</strong> (all 6 steps)</td>
+</tr>
+<tr>
+<td>L1 Tobin by story state</td>
+<td><strong>PASS</strong> (text matches word for word)</td>
+</tr>
+<tr>
+<td>L2 camps</td>
+<td>Steps 1 and 3 <strong>PASS</strong>. Step 2 <strong>FAIL</strong>: Odo the baker is missing</td>
+</tr>
+<tr>
+<td>L3 Bram A/B</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>What went wrong or was surprising</h2>
+<ol>
+<li><strong>Wrong machine in the prompt:</strong> it named Jack's desktop. These results are from Lauren's PC and account, with her approval.</li>
+<li><strong>No wallet, so travel fails:</strong> J2's first try failed even though the account had 440 copper in the inventory. The retry used an admin-given wallet.</li>
+<li><strong>Odo is missing</strong> from the Purifier camp, though two NPCs' lines mention him.</li>
+<li><strong>Brindle travel lock:</strong> unsworn players can't leave Brindle, so a dawn-state player can't run J2. That's why the order changed.</li>
+<li><strong>G has three bindings</strong> (journal, Curios, JourneyMap entity names).</li>
+<li><strong>The journal history survives <code>reset_me</code>.</strong></li>
+<li><strong>The camera snaps when the harness clicks:</strong> NPCs were opened with a temporary H key binding, now reset. Two early tries at Tobin missed (quest book opened, then ground clicks). These were harness misses, not game results.</li>
+<li><strong>World and account changes made for testing:</strong> a temporary chest at 169 63 -585 (removed); a wallet given to laurendian1 (later wiped by the J1 reset); <code>/time set day</code>; the account reset by J1 and then played through to Mage with the Path quest done.</li>
+</ol>
+</main>
+<footer class="foot"><div class="wrap">A handoff for the next story writer, by Lauren (GitHub: laurendian04), Dec 2026. Map: Falcon's Rock by Studio-Winthor.
+Built with Claude (AI) from the project's files and Lauren's playtest recording; every screenshot and clip is real gameplay.</div></footer>
+</body>
+</html>
